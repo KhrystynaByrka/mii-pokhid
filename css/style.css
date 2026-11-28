@@ -478,6 +478,20 @@ img {
   display: none;
 }
 
+.contact-submit-button:hover:not(:disabled),
+.contact-submit-button:active:not(:disabled) {
+  background-color: var(--color-primary-hover);
+}
+
+.contact-submit-button:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.contact-submit-button:disabled {
+  cursor: wait;
+}
+
 .contact-info-card {
   display: flex;
   flex-direction: column;
