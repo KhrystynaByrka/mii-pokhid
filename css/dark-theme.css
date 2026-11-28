@@ -31,6 +31,7 @@ body.dark-theme {
   --color-focus-ring: rgba(164, 180, 101, 0.8);
   --color-hero-overlay: rgba(20, 28, 20, 0.58);
   --color-light-overlay: rgba(255, 255, 255, 0.08);
+  --shadow-card-lift: 0 18px 40px color-mix(in srgb, var(--color-accent) 24%, transparent);
 
   color-scheme: dark;
 }
@@ -135,6 +136,18 @@ body.dark-theme .feature-card {
   border: none;
   border-radius: 0;
   box-shadow: none;
+}
+
+body.dark-theme .step-card:focus-within,
+body.dark-theme .feature-card:focus-within {
+  box-shadow: var(--shadow-card-lift);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body.dark-theme .step-card:hover,
+  body.dark-theme .feature-card:hover {
+    box-shadow: var(--shadow-card-lift);
+  }
 }
 
 body.dark-theme .route-image {

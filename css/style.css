@@ -108,6 +108,7 @@
   --transition-fast: var(--duration-fast) ease;
   --shadow-card: 0 12px 40px rgba(70, 70, 45, 0.12);
   --shadow-card-hover: 0 20px 50px rgba(70, 70, 45, 0.18);
+  --shadow-card-lift: 0 18px 40px color-mix(in srgb, var(--color-primary) 22%, transparent);
   --step-line-right-inset: 3.5%;
   --step-line-left-inset: 5%;
 }
@@ -1384,21 +1385,21 @@ img {
   padding: var(--spacing-2xl) 0;
 }
 
-.scroll-reveal {
+html.js-ready .reveal {
   opacity: 0;
-  transform: translateY(18px) scale(0.985);
-  transition: opacity 650ms ease, transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  transform: translateY(24px);
+  transition: opacity 650ms ease-out, transform 650ms ease-out;
   transition-delay: var(--reveal-delay, 0ms);
 }
 
-.scroll-reveal.is-visible {
+html.js-ready .reveal.is-visible {
   opacity: 1;
-  transform: translateY(0) scale(1);
+  transform: translateY(0);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .scroll-reveal,
-  .scroll-reveal.is-visible {
+  html.js-ready .reveal,
+  html.js-ready .reveal.is-visible {
     opacity: 1;
     transform: none;
     transition: none;
@@ -2062,6 +2063,61 @@ img {
   border-radius: var(--radius-sm);
   background-color: var(--color-surface-muted);
   color: var(--color-primary);
+}
+
+.step-card,
+.feature-card {
+  cursor: default;
+  transition: transform 250ms ease-out, box-shadow 250ms ease-out;
+}
+
+.step-number,
+.feature-icon {
+  transition: transform 250ms ease-out;
+}
+
+.step-card:focus-within,
+.feature-card:focus-within {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-card-lift);
+}
+
+.step-card:focus-within .step-number,
+.feature-card:focus-within .feature-icon {
+  transform: translateY(-3px) scale(1.1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .step-card:hover,
+  .feature-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-card-lift);
+  }
+
+  .step-card:hover .step-number,
+  .feature-card:hover .feature-icon {
+    transform: translateY(-3px) scale(1.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .step-card,
+  .feature-card,
+  .step-number,
+  .feature-icon {
+    transition: none;
+  }
+
+  .step-card:hover,
+  .step-card:focus-within,
+  .feature-card:hover,
+  .feature-card:focus-within,
+  .step-card:hover .step-number,
+  .step-card:focus-within .step-number,
+  .feature-card:hover .feature-icon,
+  .feature-card:focus-within .feature-icon {
+    transform: none;
+  }
 }
 
 /* Reviews */
@@ -3214,11 +3270,28 @@ img {
   box-shadow: var(--shadow-card);
 }
 
+.gallery-link[hidden] {
+  display: none;
+}
+
 .gallery-link img {
   width: 100%;
   height: 240px;
   object-fit: cover;
   transition: transform 500ms ease;
+}
+
+.gallery-more-badge {
+  position: absolute;
+  z-index: 1;
+  top: var(--spacing-md);
+  right: var(--spacing-md);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--color-text-primary) 82%, transparent);
+  color: var(--color-bg-base);
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-medium);
 }
 
 .gallery-link:hover img {

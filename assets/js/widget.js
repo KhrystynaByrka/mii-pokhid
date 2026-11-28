@@ -3,9 +3,18 @@
 
   var PRICES = {
     routes: {
-      polonyna: { label: 'Полонина', fee: 300 },
+      shpytsi: { label: 'Шпиці', fee: 600 },
+      'skeli-dovbusha': { label: 'Скелі Довбуша', fee: 400 }, // TODO: уточнити ціну
+      'hora-khomyak': { label: 'Гора Хом’як', fee: 500 }, // TODO: уточнити ціну
+      'pip-ivan-chornohirskyi': { label: 'Піп Іван та обсерваторія', fee: 600 }, // TODO: уточнити ціну
+      'vodospad-shypit': { label: 'Водоспад Шипіт', fee: 350 }, // TODO: уточнити ціну
       nesamovyte: { label: 'Озеро Несамовите', fee: 500 },
-      shpytsi: { label: 'Шпиці', fee: 600 }
+      'ozero-synevyr': { label: 'Стежка навколо Синевиру', fee: 350 }, // TODO: уточнити ціну
+      'hora-petros': { label: 'Гора Петрос', fee: 600 }, // TODO: уточнити ціну
+      'polonyna-borzhava-hymba': { label: 'Великий Верх та Гимба', fee: 500 }, // TODO: уточнити ціну
+      polonyna: { label: 'Прогулянка полониною', fee: 300 },
+      'hora-parashka': { label: 'Вершина Парашка', fee: 400 }, // TODO: уточнити ціну
+      'hora-syvulia': { label: 'Велика Сивуля', fee: 600 } // TODO: уточнити ціну
     },
     lodging: {
       tent: { label: 'Намет', perNight: 100 },
@@ -204,8 +213,17 @@
   }
 
   function calculate(params) {
-    var routeInfo = PRICES.routes[params.route];
-    var lodgingInfo = PRICES.lodging[params.lodging];
+    var routeInfo = Object.prototype.hasOwnProperty.call(PRICES.routes, params.route)
+      ? PRICES.routes[params.route]
+      : null;
+    var lodgingInfo = Object.prototype.hasOwnProperty.call(PRICES.lodging, params.lodging)
+      ? PRICES.lodging[params.lodging]
+      : null;
+
+    if (!routeInfo || !lodgingInfo) {
+      return null;
+    }
+
     var nights = params.days - 1;
 
     var routeCost = params.people * routeInfo.fee;
@@ -333,7 +351,7 @@
 
     var result = calculate(params);
 
-    if (!Number.isFinite(result.total) || result.total < 0) {
+    if (!result || !Number.isFinite(result.total) || result.total < 0) {
       totalOutput.textContent = '—';
       renderBreakdownMessage('Заповніть параметри походу');
       statusOutput.textContent = '';
