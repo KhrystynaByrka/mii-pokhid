@@ -135,7 +135,7 @@
           </header>
 
           <div class="reviews-page-layout">
-            <section class="review-form-card" aria-labelledby="review-form-title">
+            <section class="review-form-card reveal" aria-labelledby="review-form-title">
               <h2 id="review-form-title">Поділися своїми враженнями</h2>
               <p class="review-form-intro">Твоя історія може допомогти комусь відкрити Карпати</p>
 
@@ -193,9 +193,10 @@
             </section>
 
             <section class="review-gallery" aria-labelledby="review-gallery-title">
-              <h2 class="review-gallery-title" id="review-gallery-title">Історії мандрівників</h2>
+              <h2 class="review-gallery-title reveal" id="review-gallery-title">Історії мандрівників</h2>
               <div class="review-gallery-list" id="review-gallery-list">
-                <article class="review-gallery-card" data-review-id="olena">
+                <div class="review-card-reveal reveal" style="--reveal-delay: 0ms">
+                  <article class="review-gallery-card" data-review-id="olena">
                   <div class="review-gallery-card-content">
                     <div class="review-gallery-card-top">
                       <div class="review-gallery-stars" aria-label="5 з 5 зірок">★★★★★</div>
@@ -208,9 +209,11 @@
                     <div class="review-gallery-author">Олена К.</div>
                     <div class="review-gallery-route">Маршрут: Озеро Несамовите</div>
                   </div>
-                </article>
+                  </article>
+                </div>
 
-                <article class="review-gallery-card" data-review-id="bodja">
+                <div class="review-card-reveal reveal" style="--reveal-delay: 80ms">
+                  <article class="review-gallery-card" data-review-id="bodja">
                   <div class="review-photo-grid review-photo-grid-single" aria-label="Фотографія з маршруту до озера Несамовите">
                     <button class="review-photo-button !transition-all !duration-200 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2" type="button" data-full-image="assets/reviews/бодя_відгук.jpg" aria-label="Збільшити фотографію з маршруту до озера Несамовите">
                       <img src="assets/reviews/бодя_відгук.jpg" alt="Мандрівники на карпатській полонині" loading="lazy">
@@ -228,9 +231,11 @@
                     <div class="review-gallery-author">Бодя</div>
                     <div class="review-gallery-route">Маршрут: Озеро Несамовите</div>
                   </div>
-                </article>
+                  </article>
+                </div>
 
-                <article class="review-gallery-card" data-review-id="marta">
+                <div class="review-card-reveal reveal" style="--reveal-delay: 160ms">
+                  <article class="review-gallery-card" data-review-id="marta">
                   <div class="review-photo-grid" aria-label="Фотографії з маршруту на гору Шпиці">
                     <button class="review-photo-button !transition-all !duration-200 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2" type="button" data-full-image="assets/reviews/шпиці_відгук1.jpg" aria-label="Збільшити фотографію з краєвидом біля гори Шпиці">
                       <img src="assets/reviews/шпиці_відгук1.jpg" alt="Скелі та гірські краєвиди на маршруті до Шпиць" loading="lazy">
@@ -251,9 +256,11 @@
                     <div class="review-gallery-author">Marta</div>
                     <div class="review-gallery-route">Маршрут: Гора Шпиці</div>
                   </div>
-                </article>
+                  </article>
+                </div>
 
-                <article class="review-gallery-card" data-review-id="sofia">
+                <div class="review-card-reveal reveal" style="--reveal-delay: 240ms">
+                  <article class="review-gallery-card" data-review-id="sofia">
                   <div class="review-gallery-card-content">
                     <div class="review-gallery-card-top">
                       <div class="review-gallery-stars" aria-label="5 з 5 зірок">★★★★★</div>
@@ -266,9 +273,11 @@
                     <div class="review-gallery-author">Софія Т.</div>
                     <div class="review-gallery-route">Маршрут: Прогулянка полониною</div>
                   </div>
-                </article>
+                  </article>
+                </div>
 
-                <article class="review-gallery-card" data-review-id="andrii">
+                <div class="review-card-reveal reveal" style="--reveal-delay: 320ms">
+                  <article class="review-gallery-card" data-review-id="andrii">
                   <div class="review-gallery-card-content">
                     <div class="review-gallery-card-top">
                       <div class="review-gallery-stars" aria-label="5 з 5 зірок">★★★★★</div>
@@ -281,7 +290,8 @@
                     <div class="review-gallery-author">Андрій Л.</div>
                     <div class="review-gallery-route">Маршрут: Гора Шпиці</div>
                   </div>
-                </article>
+                  </article>
+                </div>
               </div>
             </section>
           </div>
@@ -685,7 +695,11 @@
 
       const photos = selectedPhotos.slice();
       const newCard = createReviewCard({ text, rating, route, photos });
-      reviewGallery.prepend(newCard);
+      const revealWrapper = document.createElement("div");
+      revealWrapper.className = "review-card-reveal reveal";
+      revealWrapper.style.setProperty("--reveal-delay", "0ms");
+      revealWrapper.append(newCard);
+      reviewGallery.prepend(revealWrapper);
       selectedPhotos.length = 0;
       renderPhotoPreview();
       photoStatus.textContent = "";
@@ -696,5 +710,6 @@
     });
   </script>
   <script src="assets/js/theme-toggle.js"></script>
+  <script src="assets/js/reveal.js" defer></script>
 </body>
 </html>

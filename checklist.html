@@ -346,6 +346,10 @@
       const fragment = document.createDocumentFragment();
 
       checklistData[activeMode].categories.forEach((category, categoryIndex) => {
+        const revealWrapper = document.createElement("div");
+        revealWrapper.className = "checklist-card-reveal reveal";
+        revealWrapper.style.setProperty("--reveal-delay", `${categoryIndex * 80}ms`);
+
         const card = document.createElement("article");
         card.className = "checklist-card";
 
@@ -375,7 +379,8 @@
         });
 
         card.append(list);
-        fragment.append(card);
+        revealWrapper.append(card);
+        fragment.append(revealWrapper);
       });
 
       checklistGrid.replaceChildren(fragment);
@@ -506,5 +511,6 @@
     renderChecklist();
   </script>
   <script src="assets/js/theme-toggle.js"></script>
+  <script src="assets/js/reveal.js" defer></script>
 </body>
 </html>

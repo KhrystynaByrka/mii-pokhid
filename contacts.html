@@ -131,7 +131,8 @@
           <h1 class="contact-title" id="contact-title">Зв'яжіться з нами</h1>
 
           <div class="contact-layout">
-            <section class="contact-card contact-form-card" aria-label="Форма зворотного зв'язку">
+            <div class="contact-layout-item reveal" style="--reveal-delay: 0ms">
+              <section class="contact-card contact-form-card" aria-label="Форма зворотного зв'язку">
               <p class="contact-intro">Маєте запитання щодо маршруту, пропозицію співпраці чи хочете поділитися відгуком? Напишіть нам!</p>
 
               <form class="contact-form" id="contact-form" novalidate>
@@ -183,9 +184,11 @@
                   </div>
                 </div>
               </form>
-            </section>
+              </section>
+            </div>
 
-            <aside class="contact-card contact-info-card" aria-labelledby="contact-info-title">
+            <div class="contact-layout-item reveal" style="--reveal-delay: 80ms">
+              <aside class="contact-card contact-info-card" aria-labelledby="contact-info-title">
               <h2 id="contact-info-title">Контакти</h2>
               <address class="contact-details">
                 <a class="contact-detail" href="tel:+380936078058">
@@ -237,7 +240,8 @@
                   <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d5815.464135067692!2d24.015710718661207!3d49.836633825643396!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x473add7a31f0dccd%3A0x9869cc7025bc8e3f!2z0J3QsNGG0ZbQvtC90LDQu9GM0L3QuNC5INGD0L3RltCy0LXRgNGB0LjRgtC10YIgItCb0YzQstGW0LLRgdGM0LrQsCDQn9C-0LvRltGC0LXRhdC90ZbQutCwIg!5e0!3m2!1suk!2sua!4v1794135686985!5m2!1suk!2sua" title="Карта розташування Львівської політехніки" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
                 </div>
               </section>
-            </aside>
+              </aside>
+            </div>
           </div>
         </div>
       </section>
@@ -321,5 +325,6 @@
   </script>
   <script src="assets/js/validation.js"></script>
   <script src="assets/js/theme-toggle.js"></script>
+  <script src="assets/js/reveal.js" defer></script>
 </body>
 </html>

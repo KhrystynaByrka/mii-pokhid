@@ -12,6 +12,7 @@
 
   const threshold = 0.15;
   const rootMargin = "-32px 0px -32px 0px";
+  const observedElements = new WeakSet();
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) {
@@ -22,7 +23,12 @@
     });
   }, { threshold, rootMargin });
 
-  revealElements.forEach((element) => {
+  function observeRevealElement(element) {
+    if (observedElements.has(element)) {
+      return;
+    }
+
+    observedElements.add(element);
     const bounds = element.getBoundingClientRect();
     if (
       bounds.top < window.innerHeight &&
@@ -34,7 +40,28 @@
     }
 
     observer.observe(element);
-  });
+  }
+
+  revealElements.forEach(observeRevealElement);
 
   document.documentElement.classList.add("js-ready");
+
+  if ("MutationObserver" in window) {
+    const mutationObserver = new MutationObserver((records) => {
+      records.forEach((record) => {
+        record.addedNodes.forEach((node) => {
+          if (!(node instanceof Element)) {
+            return;
+          }
+
+          if (node.matches(".reveal")) {
+            observeRevealElement(node);
+          }
+          node.querySelectorAll(".reveal").forEach(observeRevealElement);
+        });
+      });
+    });
+
+    mutationObserver.observe(document.body, { childList: true, subtree: true });
+  }
 })();
