@@ -907,9 +907,13 @@ img {
 
 /* Route planner */
 .planner-section {
-  min-height: calc(100vh - var(--header-min-height));
-  padding: var(--spacing-2xl) 0;
+  min-height: calc(100vh - var(--header-min-height) - clamp(var(--spacing-2xl), 12vh, 144px));
+  padding: var(--spacing-2xl) 0 var(--spacing-xl);
   background: var(--color-bg-light);
+}
+
+#results {
+  padding-top: var(--spacing-xl);
 }
 
 .planner-heading {
@@ -932,7 +936,7 @@ img {
 
 .planner-layout {
   display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  grid-template-columns: minmax(0, 1fr);
   align-items: start;
   gap: var(--spacing-xl);
 }
@@ -987,7 +991,6 @@ img {
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  padding-right: 42px;
   text-align: left;
   cursor: pointer;
 }
@@ -1002,18 +1005,6 @@ img {
   border-right: 2px solid var(--color-secondary);
   border-bottom: 2px solid var(--color-secondary);
   content: "";
-}
-
-.duration-trigger:hover {
-  border-color: var(--color-primary);
-  background-color: var(--color-surface-warm);
-}
-
-.duration-trigger:focus-visible {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 2px;
-  border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgba(98, 111, 71, 0.2);
 }
 
 .trip-duration {
@@ -1278,7 +1269,7 @@ img {
   pointer-events: none;
 }
 
-.planner-select {
+.planner-select:not(.form-field) {
   width: 100%;
   min-height: 50px;
   padding: 0 42px 0 var(--spacing-md);
@@ -1291,25 +1282,76 @@ img {
   transition: border-color 200ms ease, background-color 200ms ease, box-shadow 200ms ease;
 }
 
-.planner-select:hover {
+.planner-select:not(.form-field):hover {
   border-color: var(--color-primary);
   background-color: var(--color-surface-warm);
 }
 
-.planner-select:focus-visible {
+.planner-select:not(.form-field):focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;
   border-color: var(--color-primary);
   box-shadow: 0 0 0 3px rgba(98, 111, 71, 0.2);
 }
 
-.planner-select.duration-trigger {
-  padding-left: var(--spacing-md);
-}
-
 .planner-select option:checked {
   background-color: var(--color-primary);
   color: var(--color-white);
+}
+
+.form-field {
+  display: block;
+  width: 100%;
+  min-height: 50px;
+  padding: 0 var(--spacing-md);
+  border: var(--border-width-control) solid var(--color-surface-muted);
+  border-radius: var(--radius-button);
+  background: var(--color-bg-light);
+  color: var(--color-text-primary);
+  font: inherit;
+  transition: border-color 200ms ease, background-color 200ms ease, box-shadow 200ms ease;
+}
+
+.planner-select.form-field,
+button.form-field {
+  appearance: none;
+}
+
+.form-field:hover {
+  border-color: var(--color-primary);
+  background-color: var(--color-surface-warm);
+}
+
+.form-field:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+  border-color: var(--color-primary);
+  box-shadow: none;
+}
+
+.form-field::placeholder {
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+
+.form-field.is-invalid,
+.form-field.is-invalid:hover,
+.form-field.is-invalid:focus-visible {
+  border-color: var(--color-error);
+}
+
+.form-field.is-valid,
+.form-field.is-valid:hover,
+.form-field.is-valid:focus-visible {
+  border-color: var(--color-success);
+}
+
+.form-field-error {
+  color: var(--color-error);
+}
+
+.form-field[type="number"] {
+  color-scheme: light;
 }
 
 .planner-submit {
@@ -1334,23 +1376,6 @@ img {
   font-size: var(--font-size-caption);
 }
 
-.planner-image {
-  min-height: 100%;
-  width: 82%;
-  aspect-ratio: 3 / 4;
-  justify-self: center;
-  overflow: hidden;
-  border-radius: var(--radius-route-card);
-  background: var(--color-surface-muted);
-}
-
-.planner-image video {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
 @media (hover: hover) and (pointer: fine) {
   .planner-form:hover {
     transform: translateY(-5px);
@@ -1365,6 +1390,7 @@ img {
 
 @media (prefers-reduced-motion: reduce) {
   .planner-form,
+  .form-field,
   .planner-select,
   .planner-submit,
   .header-navigation a::after,
@@ -2372,11 +2398,6 @@ html.js-ready .reveal.is-visible {
     padding: var(--spacing-lg);
   }
 
-  .planner-image {
-    width: min(82%, 520px);
-    justify-self: center;
-  }
-
   .steps-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -2464,6 +2485,14 @@ html.js-ready .reveal.is-visible {
   .section,
   .planner-section {
     padding: var(--spacing-mobile-section) 0;
+  }
+
+  .planner-section {
+    padding-bottom: var(--spacing-lg);
+  }
+
+  #results {
+    padding-top: var(--spacing-lg);
   }
 
   main .container {

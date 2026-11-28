@@ -135,30 +135,34 @@
           </header>
 
           <div class="planner-layout">
-            <form class="planner-form" id="planner-form">
+            <form class="planner-form" id="planner-form" action="planner.html#results" method="get" novalidate>
               <div class="planner-fields">
                 <div class="planner-field">
-                  <label for="group-size">Розмір групи</label>
-                  <div class="planner-select-wrap">
-                    <select class="planner-select" id="group-size" name="group" required>
-                      <option value="" selected disabled>Оберіть розмір групи</option>
-                      <option value="1">1 людина</option>
-                      <option value="2-4">2–4 людини</option>
-                      <option value="5-8">5–8 людей</option>
-                      <option value="9+">9 і більше людей</option>
-                    </select>
-                  </div>
+                  <label class="mb-2 block text-sm font-medium text-text-primary" for="group-size">Кількість людей</label>
+                  <input
+                    id="group-size"
+                    name="people"
+                    type="number"
+                    min="1"
+                    max="20"
+                    step="1"
+                    inputmode="numeric"
+                    class="form-field"
+                    aria-describedby="people-error"
+                    aria-invalid="false"
+                  >
+                  <p id="people-error" class="form-field-error mt-1 hidden text-sm" aria-live="polite"></p>
                 </div>
 
                 <div class="planner-field duration-picker" id="duration-picker">
                   <label id="duration-field-label" for="duration-trigger">Тривалість</label>
-                  <button class="planner-select duration-trigger" id="duration-trigger" type="button" aria-labelledby="duration-field-label duration-label" aria-haspopup="dialog" aria-expanded="false" aria-controls="duration-calendar">
+                  <button class="planner-select form-field duration-trigger" id="duration-trigger" type="button" aria-labelledby="duration-field-label duration-label" aria-haspopup="dialog" aria-expanded="false" aria-controls="duration-calendar">
                     <span id="duration-label">Оберіть тривалість</span>
                   </button>
                   <p class="trip-duration" id="trip-duration" hidden></p>
-                  <input type="hidden" id="duration" name="duration" value="">
-                  <input type="hidden" id="start-date" name="startDate" value="">
-                  <input type="hidden" id="end-date" name="endDate" value="">
+                  <input type="hidden" id="duration" name="days" value="">
+                  <input type="hidden" id="start-date" value="">
+                  <input type="hidden" id="end-date" value="">
                   <div class="calendar-popover" id="duration-calendar" role="dialog" aria-label="Вибір дат походу" hidden>
                     <p class="calendar-selection" id="date-selection-status" aria-live="polite">Оберіть дату початку походу</p>
                     <div class="calendar">
@@ -187,7 +191,7 @@
                 <div class="planner-field">
                   <label for="difficulty">Складність</label>
                   <div class="planner-select-wrap">
-                    <select class="planner-select" id="difficulty" name="difficulty" required>
+                    <select class="planner-select form-field" id="difficulty" name="difficulty">
                       <option value="" selected disabled>Оберіть складність</option>
                       <option value="easy">Легка</option>
                       <option value="medium">Середня</option>
@@ -199,27 +203,297 @@
                 <fieldset class="planner-field planner-companions">
                   <legend class="contact-visually-hidden">Особливості походу</legend>
                   <label class="checklist-mode-option">
-                    <input type="checkbox" name="withChildren" value="true">
+                    <input type="checkbox" name="kids" value="1">
                     <span>З дітьми</span>
                   </label>
                   <label class="checklist-mode-option">
-                    <input type="checkbox" name="withPets" value="true">
+                    <input type="checkbox" name="pets" value="1">
                     <span>З улюбленцями</span>
                   </label>
                 </fieldset>
               </div>
 
               <button class="button planner-submit !transition-all !duration-200 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2" type="submit">Знайти маршрути</button>
-              <p class="planner-note">У каталозі поки немає даних для фільтрації за розміром групи, дітьми чи улюбленцями.</p>
             </form>
 
-            <div class="planner-image">
-              <video data-motion-video muted playsinline aria-label="Стежка серед гір і хвойного лісу в Карпатах">
-                <source src="assets/images/відео2.mp4" type="video/mp4">
-                Ваш браузер не підтримує відтворення відео.
-              </video>
-            </div>
           </div>
+        </div>
+      </section>
+
+      <section id="results" class="section section-muted" hidden aria-labelledby="results-title">
+        <div class="container">
+          <div class="section-heading">
+            <h2 id="results-title" tabindex="-1">Підходящі маршрути</h2>
+            <p id="results-count" class="text-text-muted" aria-live="polite"></p>
+          </div>
+          <ul class="routes-grid grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3" id="results-list">
+            <li data-difficulty="hard" data-duration="1" data-kids="no" data-pets="no">
+              <article id="route-shpytsi" class="route-card card-hover group overflow-hidden rounded-card bg-white shadow-card">
+                <div class="route-image route-image-one relative shrink-0">
+                  <img src="assets/images/шпиці.jpg" alt="Гора Шпиці" class="transition duration-500 group-hover:scale-105">
+                </div>
+                <div class="route-content">
+                  <div class="route-meta flex-wrap">
+                    <span class="difficulty-badge difficulty-hard">Складний</span>
+                    <span class="route-rating">Оцінка користувачів ★ 5</span>
+                  </div>
+                  <div class="route-area">Чорногірський хребет</div>
+                  <h3 class="font-heading">Шпиці</h3>
+                  <p>Вражаючий трек Чорногорою до величних кам'яних веж</p>
+                  <dl class="route-stats">
+                    <div><dt>Відстань</dt><dd>12 км</dd></div>
+                    <div><dt>Набір висоти</dt><dd>850 м</dd></div>
+                    <div><dt>Час</dt><dd>6–7 год</dd></div>
+                  </dl>
+                  <a class="route-button !transition-all duration-200 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2" href="#routes-list">Переглянути маршрут</a>
+                </div>
+              </article>
+            </li>
+            <li data-difficulty="easy" data-duration="1" data-kids="yes" data-pets="no">
+              <article id="route-skeli-dovbusha" class="route-card card-hover group overflow-hidden rounded-card bg-white shadow-card">
+                <div class="route-image relative shrink-0">
+                  <img src="assets/images/routes/skeli-dovbusha.jpeg" alt="Скелі Довбуша" class="transition duration-500 group-hover:scale-105">
+                </div>
+                <div class="route-content">
+                  <div class="route-meta flex-wrap">
+                    <span class="difficulty-badge difficulty-easy">Легкий</span>
+                    <span class="route-rating">Оцінка користувачів ★ 5</span>
+                  </div>
+                  <div class="route-area">Сколівські Бескиди</div>
+                  <h3 class="font-heading">Скелі Довбуша</h3>
+                  <p>Атмосферна прогулянка буковим лісом до гігантських скельних лабіринтів та печер.</p>
+                  <dl class="route-stats">
+                    <div><dt>Відстань</dt><dd>4 км</dd></div>
+                    <div><dt>Набір висоти</dt><dd>180 м</dd></div>
+                    <div><dt>Час</dt><dd>2 год</dd></div>
+                  </dl>
+                  <a class="route-button !transition-all duration-200 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2" href="#routes-list">Переглянути маршрут</a>
+                </div>
+              </article>
+            </li>
+            <li data-difficulty="medium" data-duration="1" data-kids="yes" data-pets="yes">
+              <article id="route-hora-khomyak" class="route-card card-hover group overflow-hidden rounded-card bg-white shadow-card">
+                <div class="route-image relative shrink-0">
+                  <img src="assets/images/routes/hora-khomyak.jpg" alt="Гора Хом’як" class="transition duration-500 group-hover:scale-105">
+                </div>
+                <div class="route-content">
+                  <div class="route-meta flex-wrap">
+                    <span class="difficulty-badge difficulty-medium">Середній</span>
+                    <span class="route-rating">Оцінка користувачів ★ 5</span>
+                  </div>
+                  <div class="route-area">Горгани</div>
+                  <h3 class="font-heading">Гора Хом’як</h3>
+                  <p>Класичний маршрут крізь смерековий ліс та кам’яні розсипи на вершину з панорамою Чорногори.</p>
+                  <dl class="route-stats">
+                    <div><dt>Відстань</dt><dd>11 км</dd></div>
+                    <div><dt>Набір висоти</dt><dd>680 м</dd></div>
+                    <div><dt>Час</dt><dd>5–6 год</dd></div>
+                  </dl>
+                  <a class="route-button !transition-all duration-200 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2" href="#routes-list">Переглянути маршрут</a>
+                </div>
+              </article>
+            </li>
+            <li data-difficulty="hard" data-duration="2" data-kids="no" data-pets="no">
+              <article id="route-pip-ivan-chornohirskyi" class="route-card card-hover group overflow-hidden rounded-card bg-white shadow-card">
+                <div class="route-image relative shrink-0">
+                  <img src="assets/images/routes/pip-ivan.jpg" alt="Піп Іван Чорногірський" class="transition duration-500 group-hover:scale-105">
+                </div>
+                <div class="route-content">
+                  <div class="route-meta flex-wrap">
+                    <span class="difficulty-badge difficulty-hard">Складний</span>
+                    <span class="route-rating">Оцінка користувачів ★ 5</span>
+                  </div>
+                  <div class="route-area">Чорногора</div>
+                  <h3 class="font-heading">Піп Іван та обсерваторія</h3>
+                  <p>Тривалий високогірний трек до старовинної кам’яної обсерваторії «Білий Слон» на висоті 2028 м.</p>
+                  <dl class="route-stats">
+                    <div><dt>Відстань</dt><dd>18 км</dd></div>
+                    <div><dt>Набір висоти</dt><dd>1050 м</dd></div>
+                    <div><dt>Час</dt><dd>8–9 год</dd></div>
+                  </dl>
+                  <a class="route-button !transition-all duration-200 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2" href="#routes-list">Переглянути маршрут</a>
+                </div>
+              </article>
+            </li>
+            <li data-difficulty="easy" data-duration="1" data-kids="yes" data-pets="yes">
+              <article id="route-vodospad-shypit" class="route-card card-hover group overflow-hidden rounded-card bg-white shadow-card">
+                <div class="route-image relative shrink-0">
+                  <img src="assets/images/routes/vodospad-shypit.jpg" alt="Водоспад Шипіт" class="transition duration-500 group-hover:scale-105">
+                </div>
+                <div class="route-content">
+                  <div class="route-meta flex-wrap">
+                    <span class="difficulty-badge difficulty-easy">Легкий</span>
+                    <span class="route-rating">Оцінка користувачів ★ 4.9</span>
+                  </div>
+                  <div class="route-area">Боржава</div>
+                  <h3 class="font-heading">Водоспад Шипіт</h3>
+                  <p>Короткий маршрут уздовж гірського потоку до одного з наймальовничіших водоспадів Карпат.</p>
+                  <dl class="route-stats">
+                    <div><dt>Відстань</dt><dd>3 км</dd></div>
+                    <div><dt>Набір висоти</dt><dd>120 м</dd></div>
+                    <div><dt>Час</dt><dd>1.5 год</dd></div>
+                  </dl>
+                  <a class="route-button !transition-all duration-200 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2" href="#routes-list">Переглянути маршрут</a>
+                </div>
+              </article>
+            </li>
+            <li data-difficulty="medium" data-duration="1" data-kids="no" data-pets="no">
+              <article id="route-nesamovyte" class="route-card card-hover group overflow-hidden rounded-card bg-white shadow-card">
+                <div class="route-image route-image-two relative shrink-0">
+                  <img src="assets/images/озеро несамовите.jpeg" alt="Озеро Несамовите" class="transition duration-500 group-hover:scale-105">
+                </div>
+                <div class="route-content">
+                  <div class="route-meta flex-wrap">
+                    <span class="difficulty-badge difficulty-medium">Середній</span>
+                    <span class="route-rating">Оцінка користувачів ★ 5</span>
+                  </div>
+                  <div class="route-area">Чорногора</div>
+                  <h3 class="font-heading">Озеро Несамовите</h3>
+                  <p>Мальовничий маршрут через високогірне озеро з виходом на гребінь</p>
+                  <dl class="route-stats">
+                    <div><dt>Відстань</dt><dd>14 км</dd></div>
+                    <div><dt>Набір висоти</dt><dd>700 м</dd></div>
+                    <div><dt>Час</dt><dd>7–8 год</dd></div>
+                  </dl>
+                  <a class="route-button !transition-all duration-200 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2" href="#routes-list">Переглянути маршрут</a>
+                </div>
+              </article>
+            </li>
+            <li data-difficulty="easy" data-duration="1" data-kids="yes" data-pets="yes">
+              <article id="route-ozero-synevyr" class="route-card card-hover group overflow-hidden rounded-card bg-white shadow-card">
+                <div class="route-image relative shrink-0">
+                  <img src="assets/images/routes/ozero-synevyr.jpg" alt="Озеро Синевир" class="transition duration-500 group-hover:scale-105">
+                </div>
+                <div class="route-content">
+                  <div class="route-meta flex-wrap">
+                    <span class="difficulty-badge difficulty-easy">Легкий</span>
+                    <span class="route-rating">Оцінка користувачів ★ 4.8</span>
+                  </div>
+                  <div class="route-area">Горгани</div>
+                  <h3 class="font-heading">Стежка навколо Синевиру</h3>
+                  <p>Спокійна лісова дорога навколо найбільшого високогірного озера України з оглядовими майданчиками.</p>
+                  <dl class="route-stats">
+                    <div><dt>Відстань</dt><dd>4.5 км</dd></div>
+                    <div><dt>Набір висоти</dt><dd>100 м</dd></div>
+                    <div><dt>Час</dt><dd>1.5–2 год</dd></div>
+                  </dl>
+                  <a class="route-button !transition-all duration-200 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2" href="#routes-list">Переглянути маршрут</a>
+                </div>
+              </article>
+            </li>
+            <li data-difficulty="hard" data-duration="2" data-kids="no" data-pets="no">
+              <article id="route-hora-petros" class="route-card card-hover group overflow-hidden rounded-card bg-white shadow-card">
+                <div class="route-image relative shrink-0">
+                  <img src="assets/images/routes/hora-petros.jpeg" alt="Гора Петрос" class="transition duration-500 group-hover:scale-105">
+                </div>
+                <div class="route-content">
+                  <div class="route-meta flex-wrap">
+                    <span class="difficulty-badge difficulty-hard">Складний</span>
+                    <span class="route-rating">Оцінка користувачів ★ 5</span>
+                  </div>
+                  <div class="route-area">Чорногірський хребет</div>
+                  <h3 class="font-heading">Гора Петрос</h3>
+                  <p>Стрімкий та видовищний підйом на один із найнеприступніших двотисячників українських Карпат.</p>
+                  <dl class="route-stats">
+                    <div><dt>Відстань</dt><dd>16 км</dd></div>
+                    <div><dt>Набір висоти</dt><dd>1150 м</dd></div>
+                    <div><dt>Час</dt><dd>8–9 год</dd></div>
+                  </dl>
+                  <a class="route-button !transition-all duration-200 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2" href="#routes-list">Переглянути маршрут</a>
+                </div>
+              </article>
+            </li>
+            <li data-difficulty="medium" data-duration="1" data-kids="no" data-pets="no">
+              <article id="route-polonyna-borzhava-hymba" class="route-card card-hover group overflow-hidden rounded-card bg-white shadow-card">
+                <div class="route-image relative shrink-0">
+                  <img src="assets/images/routes/polonyna-borzhava.jpeg" alt="Полонина Боржава (Гимба)" class="transition duration-500 group-hover:scale-105">
+                </div>
+                <div class="route-content">
+                  <div class="route-meta flex-wrap">
+                    <span class="difficulty-badge difficulty-medium">Середній</span>
+                    <span class="route-rating">Оцінка користувачів ★ 5</span>
+                  </div>
+                  <div class="route-area">Боржавський хребет</div>
+                  <h3 class="font-heading">Великий Верх та Гимба</h3>
+                  <p>Панорамний маршрут відкритими хребтами з чорничниками та краєвидами на Закарпаття.</p>
+                  <dl class="route-stats">
+                    <div><dt>Відстань</dt><dd>13 км</dd></div>
+                    <div><dt>Набір висоти</dt><dd>720 м</dd></div>
+                    <div><dt>Час</dt><dd>5–6 год</dd></div>
+                  </dl>
+                  <a class="route-button !transition-all duration-200 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2" href="#routes-list">Переглянути маршрут</a>
+                </div>
+              </article>
+            </li>
+            <li data-difficulty="easy" data-duration="1" data-kids="yes" data-pets="yes">
+              <article id="route-polonyna" class="route-card card-hover group overflow-hidden rounded-card bg-white shadow-card">
+                <div class="route-image route-image-three relative shrink-0">
+                  <img src="assets/images/полонина.jpg" alt="Прогулянка полониною" class="transition duration-500 group-hover:scale-105">
+                </div>
+                <div class="route-content">
+                  <div class="route-meta flex-wrap">
+                    <span class="difficulty-badge difficulty-easy">Легкий</span>
+                    <span class="route-rating">Оцінка користувачів ★ 5</span>
+                  </div>
+                  <div class="route-area">Карпатські полонини</div>
+                  <h3 class="font-heading">Прогулянка полониною</h3>
+                  <p>Неспішна стежка відкритими схилами з краєвидами на карпатські хребти.</p>
+                  <dl class="route-stats">
+                    <div><dt>Відстань</dt><dd>5 км</dd></div>
+                    <div><dt>Набір висоти</dt><dd>200 м</dd></div>
+                    <div><dt>Час</dt><dd>2–3 год</dd></div>
+                  </dl>
+                  <a class="route-button !transition-all duration-200 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2" href="#routes-list">Переглянути маршрут</a>
+                </div>
+              </article>
+            </li>
+            <li data-difficulty="medium" data-duration="1" data-kids="no" data-pets="no">
+              <article id="route-hora-parashka" class="route-card card-hover group overflow-hidden rounded-card bg-white shadow-card">
+                <div class="route-image relative shrink-0">
+                  <img src="assets/images/routes/hora-parashka.jpg" alt="Гора Парашка" class="transition duration-500 group-hover:scale-105">
+                </div>
+                <div class="route-content">
+                  <div class="route-meta flex-wrap">
+                    <span class="difficulty-badge difficulty-medium">Середній</span>
+                    <span class="route-rating">Оцінка користувачів ★ 4.9</span>
+                  </div>
+                  <div class="route-area">Сколівські Бескиди</div>
+                  <h3 class="font-heading">Вершина Парашка</h3>
+                  <p>Насичений підйом хребтом на найвищу точку Львівщини з безкраїми краєвидами на Бескиди.</p>
+                  <dl class="route-stats">
+                    <div><dt>Відстань</dt><dd>15 км</dd></div>
+                    <div><dt>Набір висоти</dt><dd>760 м</dd></div>
+                    <div><dt>Час</dt><dd>6–7 год</dd></div>
+                  </dl>
+                  <a class="route-button !transition-all duration-200 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2" href="#routes-list">Переглянути маршрут</a>
+                </div>
+              </article>
+            </li>
+            <li data-difficulty="hard" data-duration="2" data-kids="no" data-pets="no">
+              <article id="route-hora-syvulia" class="route-card card-hover group overflow-hidden rounded-card bg-white shadow-card">
+                <div class="route-image relative shrink-0">
+                  <img src="assets/images/routes/hora-syvulia.jpeg" alt="Гора Сивуля" class="transition duration-500 group-hover:scale-105">
+                </div>
+                <div class="route-content">
+                  <div class="route-meta flex-wrap">
+                    <span class="difficulty-badge difficulty-hard">Складний</span>
+                    <span class="route-rating">Оцінка користувачів ★ 4.9</span>
+                  </div>
+                  <div class="route-area">Центральні Горгани</div>
+                  <h3 class="font-heading">Велика Сивуля</h3>
+                  <p>Суворий маршрут крізь дикі праліси та віковічні кам’яні осипи (ґреґоти) до серця Горган.</p>
+                  <dl class="route-stats">
+                    <div><dt>Відстань</dt><dd>21 км</dd></div>
+                    <div><dt>Набір висоти</dt><dd>1100 м</dd></div>
+                    <div><dt>Час</dt><dd>9–10 год</dd></div>
+                  </dl>
+                  <a class="route-button !transition-all duration-200 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2" href="#routes-list">Переглянути маршрут</a>
+                </div>
+              </article>
+            </li>
+          </ul>
+          <p id="results-empty" class="mt-4 text-text-muted" hidden>За цими параметрами нічого не знайдено. Спробуйте змінити складність, кількість днів або параметри для дітей чи улюбленців.</p>
+          <button id="reset-filters" class="button button-outline mt-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring" type="button" hidden>Скинути фільтри</button>
         </div>
       </section>
     </main>
@@ -284,6 +558,8 @@
       throw new Error("Не вдалося ініціалізувати форму підбору маршрутів.");
     }
 
+    const peopleInput = document.getElementById("group-size");
+    const peopleError = document.getElementById("people-error");
     const calendarDays = document.getElementById("calendar-days");
     const monthSelect = document.getElementById("calendar-month");
     const yearSelect = document.getElementById("calendar-year");
@@ -297,6 +573,13 @@
     const endDateInput = document.getElementById("end-date");
     const clearDatesButton = document.getElementById("clear-dates");
     const applyDatesButton = document.getElementById("apply-dates");
+
+    if (
+      !(peopleInput instanceof HTMLInputElement) ||
+      !(peopleError instanceof HTMLElement)
+    ) {
+      throw new Error("Не вдалося ініціалізувати поле кількості людей.");
+    }
 
     if (
       !(calendarDays instanceof HTMLElement) ||
@@ -324,6 +607,7 @@
     let selectedEnd = "";
     let draftStart = "";
     let draftEnd = "";
+    let peopleTouched = false;
     const shortMonthNames = ["січ.", "лют.", "бер.", "квіт.", "трав.", "черв.", "лип.", "серп.", "верес.", "жовт.", "листоп.", "груд."];
     const fullDate = new Intl.DateTimeFormat("uk-UA", { day: "numeric", month: "long", year: "numeric" });
 
@@ -639,45 +923,72 @@
       }
     });
 
+    function validatePeople(showError) {
+      const rawValue = peopleInput.value;
+      const numericValue = peopleInput.valueAsNumber;
+      const invalid = peopleInput.validity.badInput || (
+        rawValue !== "" &&
+        (!Number.isFinite(numericValue) || !Number.isInteger(numericValue) || numericValue < 1 || numericValue > 20)
+      );
+
+      if (invalid) {
+        if (showError) {
+          const message = "Вкажіть ціле число від 1 до 20";
+          peopleError.textContent = message;
+          peopleError.classList.remove("hidden");
+          peopleInput.setAttribute("aria-invalid", "true");
+          peopleInput.classList.add("is-invalid");
+          peopleInput.classList.remove("is-valid");
+          peopleInput.setCustomValidity(message);
+        }
+        return false;
+      }
+
+      peopleInput.setCustomValidity("");
+      peopleError.textContent = "";
+      peopleError.classList.add("hidden");
+      peopleInput.setAttribute("aria-invalid", "false");
+      peopleInput.classList.remove("is-invalid");
+      if (peopleTouched && rawValue !== "") {
+        peopleInput.classList.add("is-valid");
+      } else {
+        peopleInput.classList.remove("is-valid");
+      }
+      return true;
+    }
+
+    peopleInput.addEventListener("blur", () => {
+      peopleTouched = true;
+      validatePeople(true);
+    });
+
+    peopleInput.addEventListener("input", () => {
+      validatePeople(peopleTouched);
+    });
+
     updateDateSummary();
 
     plannerForm.addEventListener("submit", (event) => {
-      event.preventDefault();
+      peopleTouched = true;
+      if (!validatePeople(true)) {
+        event.preventDefault();
+        peopleInput.reportValidity();
+        return;
+      }
 
-      if (!selectedStart || !selectedEnd) {
+      if ((selectedStart || selectedEnd) && (!selectedStart || !selectedEnd)) {
+        event.preventDefault();
         dateStatus.textContent = "Оберіть дату початку та завершення походу.";
         openCalendar();
         return;
       }
 
-      if (!plannerForm.reportValidity()) return;
-    });
-
-    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const motionVideo = document.querySelector("[data-motion-video]");
-
-    if (!(motionVideo instanceof HTMLVideoElement)) {
-      throw new Error("Не знайдено відео для планувальника.");
-    }
-
-    function syncVideoMotion() {
-      if (motionPreference.matches) {
-        motionVideo.pause();
-        motionVideo.loop = false;
-        return;
+      if (!plannerForm.reportValidity()) {
+        event.preventDefault();
       }
-
-      motionVideo.loop = true;
-      motionVideo.play().catch((error) => {
-        if (error.name !== "AbortError") {
-          console.warn("Не вдалося автоматично відтворити відео планувальника.", error);
-        }
-      });
-    }
-
-    syncVideoMotion();
-    motionPreference.addEventListener("change", syncVideoMotion);
+    });
   </script>
   <script src="assets/js/theme-toggle.js"></script>
+  <script src="assets/js/planner-filter.js" defer></script>
 </body>
 </html>

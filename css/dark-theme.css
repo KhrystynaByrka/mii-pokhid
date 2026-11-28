@@ -401,8 +401,12 @@ body.dark-theme .about-benefit-number {
 }
 
 /* Planner and form controls */
-body.dark-theme .planner-select,
-body.dark-theme .duration-trigger,
+body.dark-theme .form-field[type="number"] {
+  color-scheme: dark;
+}
+
+body.dark-theme .planner-select:not(.form-field),
+body.dark-theme .duration-trigger:not(.form-field),
 body.dark-theme .review-control,
 body.dark-theme .calendar-select {
   background-color: var(--color-bg-light);
@@ -417,16 +421,16 @@ body.dark-theme .calendar-select option {
   color: var(--color-text-primary);
 }
 
-body.dark-theme .planner-select:hover,
-body.dark-theme .duration-trigger:hover,
+body.dark-theme .planner-select:not(.form-field):hover,
+body.dark-theme .duration-trigger:not(.form-field):hover,
 body.dark-theme .review-control:hover,
 body.dark-theme .calendar-select:hover {
   background-color: var(--color-surface-warm);
   border-color: var(--color-primary);
 }
 
-body.dark-theme .planner-select:focus-visible,
-body.dark-theme .duration-trigger:focus-visible,
+body.dark-theme .planner-select:not(.form-field):focus-visible,
+body.dark-theme .duration-trigger:not(.form-field):focus-visible,
 body.dark-theme .review-control:focus-visible,
 body.dark-theme .calendar-select:focus-visible {
   box-shadow: 0 0 0 3px rgba(164, 180, 101, 0.3);
