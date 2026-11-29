@@ -3397,3 +3397,443 @@ html.js-ready .reveal.is-visible {
     transform: none;
   }
 }
+
+/* ===== Сторінка маршруту ===== */
+.route-page [hidden] {
+  display: none !important;
+}
+
+.header-navigation a[aria-current="page"] {
+  color: var(--color-primary);
+  font-weight: var(--font-weight-medium);
+}
+
+.route-page-hero {
+  padding: var(--spacing-md) 0 var(--spacing-2xl);
+  background: var(--color-bg-light);
+}
+
+.route-back {
+  display: inline-flex;
+  min-height: var(--min-target-size);
+  align-items: center;
+  margin-bottom: var(--spacing-sm);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-nav);
+  transition: color var(--transition-fast);
+}
+
+.route-back:hover {
+  color: var(--color-primary);
+}
+
+.route-hero-media {
+  aspect-ratio: 21 / 9;
+  overflow: hidden;
+  border-radius: var(--radius-route-card);
+  background: var(--color-surface-muted);
+  box-shadow: var(--shadow-card);
+}
+
+.route-hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.route-hero-body {
+  padding-top: var(--spacing-lg);
+}
+
+.route-hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-md);
+}
+
+.route-hero-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+}
+
+.route-hero-top h1 {
+  font-size: clamp(2rem, 4vw, var(--font-size-heading-large));
+  letter-spacing: -0.045em;
+}
+
+.route-lead {
+  max-width: 720px;
+  margin-top: var(--spacing-md);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-body-large);
+  line-height: var(--line-height-body-large);
+}
+
+.route-facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-lg);
+  padding-top: var(--spacing-lg);
+  border-top: var(--border-width) solid var(--color-surface-muted);
+}
+
+.route-facts dt {
+  margin-bottom: var(--spacing-xs);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-caption);
+}
+
+.route-facts dd {
+  color: var(--color-text-primary);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-heading-small);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Кнопка «Зберегти маршрут» */
+.route-save-button {
+  display: inline-flex;
+  min-height: var(--button-min-height);
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  padding: 0 var(--spacing-lg);
+  border: var(--border-width-control) solid var(--color-secondary);
+  border-radius: var(--radius-button);
+  background: transparent;
+  color: var(--color-primary);
+  cursor: pointer;
+  font: inherit;
+  font-weight: var(--font-weight-medium);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast),
+    color var(--transition-fast), transform 200ms ease;
+}
+
+.route-save-icon {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  transition: transform 200ms ease;
+}
+
+.route-save-button:hover {
+  border-color: var(--color-primary);
+  background: var(--color-surface-muted);
+}
+
+.route-save-button:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.route-save-button.is-saved {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-text-primary);
+}
+
+.route-save-button.is-saved .route-save-icon {
+  fill: currentColor;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .route-save-button:hover .route-save-icon {
+    transform: translateY(-2px) scale(1.1);
+  }
+}
+
+/* Про маршрут */
+.route-prose {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.route-prose p {
+  margin-bottom: var(--spacing-md);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-body-large);
+  line-height: 1.75;
+}
+
+/* Карта */
+.route-map {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.route-map-frame {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--radius-route-card);
+  background: var(--color-surface-muted);
+  box-shadow: var(--shadow-card);
+}
+
+.route-map-frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.route-map-placeholder {
+  display: grid;
+  min-height: 240px;
+  place-items: center;
+  border: var(--border-width) dashed var(--color-secondary);
+  border-radius: var(--radius-route-card);
+  color: var(--color-text-muted);
+}
+
+.route-map-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-md);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-caption);
+}
+
+.route-map-meta a {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Етапи (часова лінія) */
+.route-timeline {
+  position: relative;
+  display: grid;
+  max-width: 820px;
+  gap: var(--spacing-xl);
+  margin: 0 auto;
+  padding: 0;
+}
+
+.route-timeline::before {
+  position: absolute;
+  top: 20px;
+  bottom: 20px;
+  left: 20px;
+  width: 1px;
+  background: var(--color-secondary);
+  opacity: 0.5;
+  content: "";
+}
+
+.route-stage {
+  position: relative;
+  padding-left: 64px;
+}
+
+.route-stage-number {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: var(--border-width) solid var(--color-secondary);
+  border-radius: var(--radius-circle);
+  background: var(--color-bg-base);
+  color: var(--color-secondary);
+  font-size: var(--font-size-nav);
+  font-weight: var(--font-weight-medium);
+}
+
+.route-stage h3 {
+  margin-bottom: var(--spacing-sm);
+}
+
+.route-stage p {
+  max-width: 640px;
+  color: var(--color-text-muted);
+  line-height: 1.65;
+}
+
+.route-stage-figure {
+  max-width: 760px;
+  aspect-ratio: 16 / 9;
+  margin-top: var(--spacing-md);
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-muted);
+  box-shadow: var(--shadow-card);
+}
+
+.route-stage-figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Спорядження */
+.route-gear-card {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: var(--spacing-xl);
+  border: var(--border-width) solid var(--color-surface-muted);
+  border-radius: var(--radius-route-card);
+  background: var(--color-bg-base);
+  box-shadow: var(--shadow-card);
+}
+
+.route-progress-count {
+  margin-bottom: var(--spacing-sm);
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+.route-progress {
+  height: 8px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-muted);
+}
+
+.route-progress-bar {
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-primary);
+  transition: width 250ms ease-out;
+}
+
+.route-gear-group-title {
+  margin: var(--spacing-lg) 0 var(--spacing-sm);
+  font-size: 1rem;
+}
+
+.route-gear-list {
+  display: grid;
+  gap: 4px;
+}
+
+.route-gear-title {
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-medium);
+}
+
+.route-gear-note {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-caption);
+}
+
+/* Корисна інформація */
+.route-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-lg);
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.route-info-card {
+  padding: var(--spacing-lg);
+  border: var(--border-width) solid var(--color-surface-muted);
+  border-radius: var(--radius-route-card);
+  background: var(--color-bg-base);
+  box-shadow: var(--shadow-card);
+}
+
+.route-info-card h3 {
+  margin-bottom: var(--spacing-sm);
+}
+
+.route-info-card p {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-body-small);
+  line-height: 1.65;
+}
+
+.route-info-card-wide {
+  grid-column: 1 / -1;
+  border-color: var(--color-warning);
+}
+
+/* Тост та сторінка «не знайдено» */
+.route-toast {
+  position: fixed;
+  z-index: 40;
+  bottom: var(--spacing-lg);
+  left: 50%;
+  max-width: calc(100vw - 32px);
+  padding: 12px 20px;
+  border-radius: var(--radius-button);
+  background: var(--color-text-primary);
+  color: var(--color-bg-base);
+  font-size: var(--font-size-nav);
+  box-shadow: var(--shadow-card-hover);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 12px);
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+
+.route-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.route-not-found {
+  min-height: 50vh;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .route-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .route-hero-media {
+    aspect-ratio: 4 / 3;
+  }
+
+  .route-save-button {
+    width: 100%;
+  }
+
+  .route-map-frame {
+    aspect-ratio: 4 / 3;
+  }
+
+  .route-info-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .route-gear-card {
+    padding: var(--spacing-md);
+  }
+
+  .route-stage {
+    padding-left: 56px;
+  }
+
+  .route-prose p {
+    font-size: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-save-button,
+  .route-save-icon,
+  .route-progress-bar,
+  .route-toast {
+    transition: none;
+  }
+
+  .route-save-button:hover .route-save-icon {
+    transform: none;
+  }
+}

@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Детальна інформація про маршрут Українськими Карпатами.">
+  <title>Маршрут — Мій похід</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            "deep-moss": "var(--color-primary)",
+            "deep-moss-hover": "var(--color-primary-hover)",
+            "light-green": "var(--color-light-green)",
+            "focus-ring": "var(--color-focus-ring)",
+            cream: "var(--color-bg-base)",
+            "warm-amber": "var(--color-accent)",
+            "alpine-earth": "var(--color-secondary)",
+            "text-primary": "var(--color-text-primary)",
+            "text-muted": "var(--color-text-muted)",
+            "text-on-dark": "var(--color-text-on-dark)",
+            "footer-muted": "var(--color-footer-muted)",
+            "card-text": "var(--color-card-text)",
+            "surface-warm": "var(--color-surface-warm)",
+            "surface-muted": "var(--color-surface-muted)",
+            success: "var(--color-success)",
+            warning: "var(--color-warning)",
+            error: "var(--color-error)"
+          },
+          fontFamily: {
+            heading: "var(--font-heading)",
+            body: "var(--font-body)"
+          },
+          fontSize: {
+            eyebrow: "var(--font-size-eyebrow)",
+            caption: "var(--font-size-caption)",
+            nav: "var(--font-size-nav)",
+            "body-small": "var(--font-size-body-small)",
+            review: "var(--font-size-review)",
+            "body-large": "var(--font-size-body-large)",
+            "heading-small": "var(--font-size-heading-small)",
+            "heading-medium": "var(--font-size-heading-medium)",
+            "heading-large": "var(--font-size-heading-large)"
+          },
+          fontWeight: {
+            medium: "var(--font-weight-medium)",
+            semibold: "var(--font-weight-semibold)",
+            bold: "var(--font-weight-bold)"
+          },
+          lineHeight: {
+            body: "var(--line-height-body)",
+            heading: "var(--line-height-heading)"
+          },
+          spacing: {
+            xs: "var(--spacing-xs)",
+            sm: "var(--spacing-sm)",
+            md: "var(--spacing-md)",
+            lg: "var(--spacing-lg)",
+            xl: "var(--spacing-xl)",
+            "2xl": "var(--spacing-2xl)",
+            card: "var(--spacing-card)",
+            "section-heading": "var(--spacing-section-heading)",
+            "mobile-heading": "var(--spacing-mobile-heading)",
+            "mobile-section": "var(--spacing-mobile-section)",
+            "hero-content": "var(--spacing-hero-content)",
+            "hero-offset": "var(--spacing-hero-offset)",
+            "tablet-navigation": "var(--spacing-tablet-navigation)",
+            "mobile-navigation": "var(--spacing-mobile-navigation)",
+            "mobile-header": "var(--spacing-mobile-header)",
+            "mobile-button": "var(--spacing-mobile-button)",
+            cta: "var(--spacing-cta)"
+          },
+          borderRadius: {
+            button: "var(--radius-button)",
+            card: "var(--radius-route-card)",
+            pill: "var(--radius-pill)",
+            circle: "var(--radius-circle)"
+          },
+          boxShadow: {
+            card: "var(--shadow-card)",
+            "card-hover": "var(--shadow-card-hover)"
+          },
+          transitionDuration: {
+            fast: "var(--duration-fast)"
+          },
+          maxWidth: {
+            site: "var(--container-width)",
+            "hero-copy": "var(--hero-copy-width)",
+            "hero-paragraph": "var(--hero-paragraph-width)",
+            "section-heading": "var(--section-heading-width)",
+            "cta-content": "var(--cta-content-width)",
+            "cta-heading": "var(--cta-heading-width)"
+          },
+          minHeight: {
+            header: "var(--header-min-height)",
+            button: "var(--button-min-height)",
+            "button-small": "var(--button-small-min-height)",
+            "button-route": "var(--button-route-min-height)"
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="icon" type="image/png" href="assets/icons/favicon.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dark-theme.css">
+  <script src="assets/js/reveal.js" defer></script>
+</head>
+<body class="route-page font-body text-text-primary">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("mii-pokhid-theme") === "dark") {
+          document.body.classList.add("dark-theme");
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <div class="page">
+    <header class="site-header">
+      <div class="container relative flex min-h-header flex-wrap items-center justify-between gap-4 md:flex-nowrap lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-center lg:gap-0">
+        <a
+          class="logo focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-deep-moss"
+          href="index.html"
+          aria-label="Мій похід — на головну"
+        >
+          <img src="assets/images/log.without.png" alt="Логотип Мій похід" class="logo-img">
+        </a>
+
+        <nav
+          id="header-navigation"
+          class="header-navigation order-last hidden w-full py-3 md:order-none md:flex md:w-auto md:items-center md:gap-6 md:py-0"
+          aria-label="Головна навігація"
+        >
+          <a
+            class="block py-2 text-text-muted hover:text-deep-moss focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep-moss md:py-0"
+            href="about.html"
+          >Про проєкт</a>
+          <a
+            class="block py-2 text-text-muted hover:text-deep-moss focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep-moss md:py-0"
+            href="routes.html"
+            aria-current="page"
+          >Маршрути</a>
+          <a
+            class="block py-2 text-text-muted hover:text-deep-moss focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep-moss md:py-0"
+            href="checklist.html"
+          >Чекліст підготовки</a>
+          <a
+            class="block py-2 text-text-muted hover:text-deep-moss focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep-moss md:py-0"
+            href="contacts.html"
+          >Контакти</a>
+          <a
+            class="block py-2 text-text-muted hover:text-deep-moss focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep-moss md:py-0"
+            href="reviews.html"
+          >Відгуки</a>
+        </nav>
+
+        <button
+          id="mobile-menu-toggle"
+          class="order-3 flex items-center justify-center rounded-lg p-2 text-text-primary transition-all duration-200 hover:bg-surface-muted hover:shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep-moss md:hidden"
+          type="button"
+          aria-label="Відкрити меню"
+          aria-controls="header-navigation"
+          aria-expanded="false"
+        >
+          <svg
+            aria-hidden="true"
+            class="h-6 w-6"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+
+        <div class="header-actions">
+          <button
+            id="theme-toggle"
+            class="theme-toggle order-2 ml-auto md:order-none md:ml-0"
+            type="button"
+            role="switch"
+            aria-label="Перемкнути тему"
+            aria-checked="false"
+          >
+            <span class="theme-toggle-thumb" aria-hidden="true">
+              <svg class="theme-toggle-icon theme-toggle-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+              </svg>
+              <svg class="theme-toggle-icon theme-toggle-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5a8.5 8.5 0 1 0 12 12Z"></path>
+              </svg>
+            </span>
+          </button>
+
+          <a
+            class="button button-small order-4 !hidden !transition-all duration-200 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep-moss md:!inline-flex"
+            href="planner.html"
+          >Підібрати свій похід</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- 1. Hero -->
+      <section class="route-page-hero" id="section-hero" data-route-section aria-labelledby="route-title">
+        <div class="container">
+          <a class="route-back" href="routes.html">← Усі маршрути</a>
+          <div class="route-hero-media">
+            <img id="route-hero-image" alt="">
+          </div>
+          <div class="route-hero-body">
+            <div class="route-hero-badges">
+              <span id="route-difficulty" class="difficulty-badge"></span>
+              <span id="route-rating" class="route-rating"></span>
+            </div>
+            <div class="route-hero-top">
+              <div>
+                <div id="route-region" class="route-area"></div>
+                <h1 id="route-title"></h1>
+              </div>
+              <button id="save-route" class="route-save-button" type="button" aria-pressed="false">
+                <svg class="route-save-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                  <path d="M6 4h12v17l-6-4-6 4V4Z"></path>
+                </svg>
+                <span class="route-save-label">Зберегти маршрут</span>
+              </button>
+            </div>
+            <p id="route-short" class="route-lead"></p>
+            <dl class="route-facts">
+              <div><dt>Відстань</dt><dd id="fact-distance"></dd></div>
+              <div><dt>Тривалість</dt><dd id="fact-duration"></dd></div>
+              <div><dt>Набір висоти</dt><dd id="fact-ascent"></dd></div>
+              <div><dt>Складність</dt><dd id="fact-level"></dd></div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Про маршрут -->
+      <section class="section" id="section-about" data-route-section aria-labelledby="about-title">
+        <div class="container">
+          <div class="section-heading reveal">
+            <div class="eyebrow">Про маршрут</div>
+            <h2 id="about-title">Чим особливий цей похід</h2>
+          </div>
+          <div id="route-description" class="route-prose reveal"></div>
+        </div>
+      </section>
+
+      <!-- 3. Карта -->
+      <section class="section section-muted" id="section-map" data-route-section aria-labelledby="map-title">
+        <div class="container">
+          <div class="section-heading reveal">
+            <div class="eyebrow">Карта</div>
+            <h2 id="map-title">Карта маршруту</h2>
+          </div>
+          <div class="route-map reveal">
+            <div id="route-map-frame" class="route-map-frame"></div>
+            <div id="route-map-placeholder" class="route-map-placeholder" hidden>Карту буде додано</div>
+            <div id="route-map-meta" class="route-map-meta">
+              <span id="route-map-label"></span>
+              <a id="route-map-link" href="#" target="_blank" rel="noopener noreferrer">Відкрити на Mapy.com ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Етапи -->
+      <section class="section" id="section-stages" data-route-section aria-labelledby="stages-title">
+        <div class="container">
+          <div class="section-heading reveal">
+            <div class="eyebrow">Етапи походу</div>
+            <h2 id="stages-title">Крок за кроком</h2>
+          </div>
+          <ol id="route-stages" class="route-timeline"></ol>
+        </div>
+      </section>
+
+      <!-- 5. Спорядження -->
+      <section class="section section-muted" id="section-gear" data-route-section aria-labelledby="gear-title">
+        <div class="container">
+          <div class="section-heading reveal">
+            <div class="eyebrow">Спорядження</div>
+            <h2 id="gear-title">Що потрібно взяти з собою</h2>
+            <p>Відмічайте, що вже зібрано: прогрес зберігається в цьому браузері.</p>
+          </div>
+          <div id="route-gear" class="route-gear-card reveal"></div>
+        </div>
+      </section>
+
+      <!-- 6. Галерея -->
+      <section class="section" id="section-gallery" data-route-section aria-labelledby="gallery-title">
+        <div class="container">
+          <div class="section-heading reveal">
+            <div class="eyebrow">Фотогалерея</div>
+            <h2 id="gallery-title">Маршрут у кадрі</h2>
+          </div>
+          <div id="route-gallery" class="gallery-grid"></div>
+        </div>
+      </section>
+
+      <!-- 7. Корисна інформація -->
+      <section class="section section-muted" id="section-info" data-route-section aria-labelledby="info-title">
+        <div class="container">
+          <div class="section-heading reveal">
+            <div class="eyebrow">Корисна інформація</div>
+            <h2 id="info-title">Перед виходом</h2>
+          </div>
+          <div id="route-info" class="route-info-grid"></div>
+        </div>
+      </section>
+
+      <!-- 8. Фінальний блок -->
+      <section class="section final-cta" id="section-cta" data-route-section aria-labelledby="route-cta-title">
+        <div class="container cta-content">
+          <div class="eyebrow reveal">Готові до своєї наступної пригоди?</div>
+          <h2 class="reveal" style="--reveal-delay: 80ms" id="route-cta-title">Оберіть маршрут, підготуйте спорядження та вирушайте в Карпати</h2>
+          <div class="button-group reveal" style="--reveal-delay: 160ms">
+            <a class="button button-light !transition-all duration-200 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2" href="planner.html">Підібрати похід</a>
+            <a class="button button-outline-light !transition-all duration-200 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2" href="routes.html">Повернутися до маршрутів</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Маршрут не знайдено -->
+      <section class="section route-not-found" id="route-not-found" hidden>
+        <div class="container">
+          <div class="section-heading">
+            <h1>Маршрут не знайдено</h1>
+            <p>Можливо, посилання застаріло або містить помилку. Оберіть маршрут зі списку.</p>
+          </div>
+          <div class="button-group justify-center">
+            <a class="button" href="routes.html">До всіх маршрутів</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="route-toast" class="route-toast" role="status" aria-live="polite"></div>
+
+    <footer id="footer" class="site-footer bg-text-primary text-cream">
+      <div class="container footer-content mx-auto grid max-w-7xl grid-cols-1 gap-8 px-6 py-12 text-left sm:grid-cols-2 sm:px-8 lg:px-10">
+        <div class="footer-brand items-start">
+          <a class="logo footer-logo rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-warm-amber" href="index.html" aria-label="Мій похід — на головну"><img src="assets/images/log.without.png" alt="Логотип Мій похід" class="logo-img"></a>
+          <p class="footer-tagline text-footer-muted">Ваш похід починається з доброго плану</p>
+        </div>
+        <nav class="footer-navigation justify-start" aria-label="Навігація в підвалі">
+          <a class="rounded-sm text-footer-muted transition-colors hover:text-warm-amber focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-warm-amber" href="about.html">Про проєкт</a>
+          <a class="rounded-sm text-footer-muted transition-colors hover:text-warm-amber focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-warm-amber" href="routes.html">Маршрути</a>
+          <a class="rounded-sm text-footer-muted transition-colors hover:text-warm-amber focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-warm-amber" href="checklist.html">Чекліст підготовки</a>
+          <a class="rounded-sm text-footer-muted transition-colors hover:text-warm-amber focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-warm-amber" href="contacts.html">Контакти</a>
+          <a class="rounded-sm text-footer-muted transition-colors hover:text-warm-amber focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-warm-amber" href="reviews.html">Відгуки</a>
+        </nav>
+        <div class="copyright border-t border-alpine-earth pt-6 text-footer-muted sm:col-span-2">© 2026 Мій похід. Бережімо Карпати.</div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const menuButton = document.getElementById("mobile-menu-toggle");
+    const menu = document.getElementById("header-navigation");
+
+    if (menuButton instanceof HTMLButtonElement && menu instanceof HTMLElement) {
+      const setMenuOpen = (isOpen) => {
+        menuButton.setAttribute("aria-expanded", String(isOpen));
+        menuButton.setAttribute("aria-label", isOpen ? "Закрити меню" : "Відкрити меню");
+        menu.classList.toggle("hidden", !isOpen);
+        menu.classList.toggle("block", isOpen);
+      };
+
+      menuButton.addEventListener("click", () => {
+        setMenuOpen(menuButton.getAttribute("aria-expanded") !== "true");
+      });
+
+      menu.addEventListener("click", (event) => {
+        if (event.target instanceof Element && event.target.closest("a")) {
+          setMenuOpen(false);
+        }
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") {
+          setMenuOpen(false);
+          menuButton.focus();
+        }
+      });
+
+      window.matchMedia("(min-width: 768px)").addEventListener("change", () => {
+        setMenuOpen(false);
+      });
+    }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
+  <script src="assets/js/routes-data.js"></script>
+  <script src="assets/js/saved-routes.js"></script>
+  <script src="assets/js/route-page.js"></script>
+  <script src="assets/js/theme-toggle.js"></script>
+</body>
+</html>
