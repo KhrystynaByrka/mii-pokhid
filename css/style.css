@@ -3760,6 +3760,10 @@ html.js-ready .reveal.is-visible {
   border-color: var(--color-warning);
 }
 
+.route-info-card-span {
+  grid-column: 1 / -1;
+}
+
 /* Тост та сторінка «не знайдено» */
 .route-toast {
   position: fixed;

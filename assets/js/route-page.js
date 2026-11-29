@@ -27,7 +27,8 @@
     pin: '<path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10Z"></path><circle cx="12" cy="11" r="2"></circle>',
     drop: '<path d="M12 3s6 6.2 6 10.5a6 6 0 0 1-12 0C6 9.2 12 3 12 3Z"></path>',
     people: '<path d="M16 20v-1a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v1"></path><circle cx="10" cy="8" r="3"></circle><path d="M20 20v-1a4 4 0 0 0-3-3.87M16 5.13a3 3 0 0 1 0 5.82"></path>',
-    warning: '<path d="M12 4 3 20h18L12 4Z"></path><path d="M12 10v4M12 17h.01"></path>'
+    warning: '<path d="M12 4 3 20h18L12 4Z"></path><path d="M12 10v4M12 17h.01"></path>',
+    info: '<circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path>'
   };
 
   const INFO_BLOCKS = [
@@ -334,23 +335,50 @@
     const info = route.info && typeof route.info === "object" ? route.info : {};
     if (!grid) return;
 
-    let shown = 0;
-    INFO_BLOCKS.forEach((block, index) => {
-      const value = info[block.key];
-      if (isTodo(value)) return;
+    const cards = [];
+    const standard = (key) => INFO_BLOCKS.find((block) => block.key === key);
+    const pushStandard = (key) => {
+      const block = standard(key);
+      if (block && !isTodo(info[key])) {
+        cards.push({ title: block.title, icon: block.icon, text: info[key], warn: Boolean(block.wide) });
+      }
+    };
 
-      let className = "route-info-card card-hover reveal";
-      if (block.wide) className += " route-info-card-wide";
-      const card = make("article", className);
-      card.style.setProperty("--reveal-delay", (index % 2) * 80 + "ms");
-      card.appendChild(createIcon(block.icon));
-      card.appendChild(make("h3", null, block.title));
-      card.appendChild(make("p", null, value));
-      grid.appendChild(card);
-      shown += 1;
+    /* Порядок: сезон, як дістатися, додаткові блоки, вода, провідник, на що звернути увагу */
+    pushStandard("season");
+    pushStandard("howToGet");
+    (Array.isArray(info.extra) ? info.extra : []).forEach((item) => {
+      if (item && !isTodo(item.title) && !isTodo(item.text)) {
+        cards.push({ title: item.title, icon: ICONS[item.icon] ? item.icon : "info", text: item.text, warn: false });
+      }
     });
+    pushStandard("water");
+    pushStandard("guide");
+    const warnIndex = cards.length;
+    pushStandard("notes");
 
-    if (shown === 0) hideSection("section-info");
+    if (cards.length === 0) {
+      hideSection("section-info");
+      return;
+    }
+
+    /* Якщо перед блоком «На що звернути увагу» непарна кількість карток, остання розтягується на всю ширину */
+    const regularCount = cards.length > warnIndex ? warnIndex : cards.length;
+
+    cards.forEach((card, index) => {
+      let className = "route-info-card card-hover reveal";
+      if (card.warn) {
+        className += " route-info-card-wide";
+      } else if (index === regularCount - 1 && regularCount % 2 === 1) {
+        className += " route-info-card-span";
+      }
+      const node = make("article", className);
+      node.style.setProperty("--reveal-delay", (index % 2) * 80 + "ms");
+      node.appendChild(createIcon(card.icon));
+      node.appendChild(make("h3", null, card.title));
+      node.appendChild(make("p", null, card.text));
+      grid.appendChild(node);
+    });
   }
 
   /* ---------- Кнопка «Зберегти маршрут» ---------- */
