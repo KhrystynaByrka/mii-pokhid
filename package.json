@@ -4,7 +4,7 @@
   "description": "Вебплатформа для пошуку та планування походів у Карпати",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "tailwindcss -i ./src/input.css -o ./css/tailwind.css --minify"
   },
   "repository": {
     "type": "git",
