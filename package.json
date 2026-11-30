@@ -4,10 +4,10 @@
   "description": "Вебплатформа для пошуку та планування походів у Карпати",
   "main": "index.js",
   "scripts": {
-  "build:tailwind": "tailwindcss -i ./src/input.css -o ./css/tailwind.css --minify",
-  "build:css": "cleancss -o css/styles.min.css css/style.css css/dark-theme.css",
-  "build": "npm run build:tailwind && npm run build:css"
-},
+    "build:tailwind": "tailwindcss -i ./src/input.css -o ./css/tailwind.css --minify",
+    "build:css": "cleancss -o css/styles.min.css node_modules/swiper/swiper-bundle.min.css css/style.css css/dark-theme.css",
+    "build": "npm run build:tailwind && npm run build:css"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/KhrystynaByrka/mii-pokhid.git"
@@ -22,6 +22,7 @@
   "homepage": "https://github.com/KhrystynaByrka/mii-pokhid#readme",
   "devDependencies": {
     "clean-css-cli": "^5.6.3",
+    "swiper": "^11.2.10",
     "tailwindcss": "^3.4.17"
   }
 }
