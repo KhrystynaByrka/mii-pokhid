@@ -141,6 +141,10 @@
     const placeholder = byId("route-map-placeholder");
     const meta = byId("route-map-meta");
     if (!frame || !placeholder || !meta) return;
+        if (!route.mapEmbedSrc) {
+      hideSection("section-map");
+      return;
+    }
 
     if (isTodo(route.mapEmbedSrc) || !isAllowedMapUrl(route.mapEmbedSrc)) {
       frame.hidden = true;
