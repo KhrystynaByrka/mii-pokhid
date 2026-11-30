@@ -23,31 +23,45 @@
     });
   }, { threshold, rootMargin });
 
-  function observeRevealElement(element) {
-    if (observedElements.has(element)) {
+  function observeRevealElements(elements) {
+    const fresh = Array.from(elements).filter((element) => !observedElements.has(element));
+
+    if (fresh.length === 0) {
       return;
     }
 
-    observedElements.add(element);
-    const bounds = element.getBoundingClientRect();
-    if (
-      bounds.top < window.innerHeight &&
-      bounds.bottom > 0 &&
-      bounds.left < window.innerWidth &&
-      bounds.right > 0
-    ) {
-      element.classList.add("is-visible");
-    }
+    const viewportHeight = window.innerHeight;
+    const viewportWidth = window.innerWidth;
 
-    observer.observe(element);
+    // 1. Спочатку читаємо розміри всіх елементів разом
+    const visibleNow = fresh.map((element) => {
+      const bounds = element.getBoundingClientRect();
+      return (
+        bounds.top < viewportHeight &&
+        bounds.bottom > 0 &&
+        bounds.left < viewportWidth &&
+        bounds.right > 0
+      );
+    });
+
+    // 2. Потім змінюємо DOM
+    fresh.forEach((element, index) => {
+      observedElements.add(element);
+      if (visibleNow[index]) {
+        element.classList.add("is-visible");
+      }
+      observer.observe(element);
+    });
   }
 
-  revealElements.forEach(observeRevealElement);
+  observeRevealElements(revealElements);
 
   document.documentElement.classList.add("js-ready");
 
   if ("MutationObserver" in window) {
     const mutationObserver = new MutationObserver((records) => {
+      const added = [];
+
       records.forEach((record) => {
         record.addedNodes.forEach((node) => {
           if (!(node instanceof Element)) {
@@ -55,11 +69,13 @@
           }
 
           if (node.matches(".reveal")) {
-            observeRevealElement(node);
+            added.push(node);
           }
-          node.querySelectorAll(".reveal").forEach(observeRevealElement);
+          node.querySelectorAll(".reveal").forEach((element) => added.push(element));
         });
       });
+
+      observeRevealElements(added);
     });
 
     mutationObserver.observe(document.body, { childList: true, subtree: true });
