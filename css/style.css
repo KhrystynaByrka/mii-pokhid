@@ -3841,3 +3841,317 @@ html.js-ready .reveal.is-visible {
     transform: none;
   }
 }
+
+/* ===== Профіль користувача ===== */
+.profile-page [hidden] {
+  display: none !important;
+}
+
+.profile-container {
+  max-width: 760px;
+}
+
+.profile-avatar {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  overflow: hidden;
+  border-radius: var(--radius-circle);
+  background: var(--color-light-green);
+  color: var(--color-text-primary);
+  font-family: var(--font-heading);
+  font-weight: var(--font-weight-bold);
+}
+
+.profile-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-avatar-lg {
+  width: 112px;
+  height: 112px;
+  font-size: 2.75rem;
+}
+
+.profile-card,
+.profile-form {
+  padding: var(--spacing-xl);
+  border: var(--border-width) solid var(--color-surface-muted);
+  border-radius: var(--radius-route-card);
+  background: var(--color-bg-base);
+  box-shadow: var(--shadow-card);
+}
+
+.profile-card {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+}
+
+.profile-card-body h2 {
+  margin-bottom: var(--spacing-sm);
+  overflow-wrap: anywhere;
+}
+
+.profile-meta {
+  color: var(--color-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.profile-meta-small {
+  margin-bottom: var(--spacing-md);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-caption);
+}
+
+.profile-form {
+  display: grid;
+  gap: var(--spacing-lg);
+}
+
+.profile-avatar-edit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-lg);
+}
+
+.profile-avatar-buttons,
+.profile-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+}
+
+.profile-field > label {
+  display: block;
+  margin-bottom: var(--spacing-sm);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-nav);
+  font-weight: var(--font-weight-medium);
+}
+
+.profile-required {
+  color: var(--color-error);
+}
+
+.profile-hint {
+  margin-top: var(--spacing-xs);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-caption);
+}
+
+.profile-field .form-field-error,
+.profile-avatar-actions .form-field-error,
+.profile-form > .form-field-error {
+  margin-top: var(--spacing-xs);
+  font-size: var(--font-size-caption);
+}
+
+.profile-button {
+  display: inline-flex;
+  min-height: var(--button-min-height);
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--spacing-lg);
+  border: var(--border-width-control) solid transparent;
+  border-radius: var(--radius-button);
+  cursor: pointer;
+  font: inherit;
+  font-weight: var(--font-weight-medium);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.profile-button:focus-visible,
+.route-remove-button:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.profile-button-primary {
+  background: var(--color-primary);
+  color: var(--color-white);
+}
+
+.profile-button-primary:hover {
+  background: var(--color-primary-hover);
+}
+
+.profile-button-outline {
+  border-color: var(--color-secondary);
+  background: transparent;
+  color: var(--color-primary);
+}
+
+.profile-button-outline:hover {
+  border-color: var(--color-primary);
+  background: var(--color-surface-muted);
+}
+
+.profile-button-text {
+  background: transparent;
+  color: var(--color-text-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.profile-button-danger {
+  border-color: var(--color-error);
+  background: transparent;
+  color: var(--color-error);
+}
+
+.profile-button-danger:hover {
+  background: var(--color-error);
+  color: var(--color-white);
+}
+
+.profile-danger {
+  padding-top: var(--spacing-lg);
+  border-top: var(--border-width) solid var(--color-surface-muted);
+}
+
+.profile-delete-confirm {
+  display: grid;
+  gap: var(--spacing-md);
+}
+
+.profile-empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--spacing-md);
+  max-width: 520px;
+  margin: 0 auto;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.route-card-actions {
+  display: grid;
+  gap: var(--spacing-sm);
+  margin-top: auto;
+}
+
+.route-card-actions .route-button {
+  margin-top: 0;
+}
+
+.route-remove-button {
+  min-height: var(--min-target-size);
+  padding: 0 var(--spacing-md);
+  border: var(--border-width-control) solid var(--color-secondary);
+  border-radius: var(--radius-button);
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  font: inherit;
+  transition: border-color var(--transition-fast), color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.route-remove-button:hover {
+  border-color: var(--color-error);
+  color: var(--color-error);
+}
+
+@media (max-width: 640px) {
+  .profile-card {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .profile-card,
+  .profile-form {
+    padding: var(--spacing-md);
+  }
+
+  .profile-avatar-edit {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Кнопка профілю в хедері */
+.profile-link {
+  display: inline-flex;
+  min-height: var(--min-target-size);
+  align-items: center;
+  order: 2;
+  gap: 8px;
+  padding: 4px 14px 4px 4px;
+  border: var(--border-width) solid var(--color-surface-muted);
+  border-radius: 999px;
+  color: var(--color-text-primary);
+  font-size: var(--font-size-nav);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.profile-link:hover {
+  background: var(--color-surface-muted);
+}
+
+.profile-link:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.profile-link[aria-current="page"] {
+  border-color: var(--color-primary);
+}
+
+.profile-link-avatar {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 auto;
+  place-items: center;
+  overflow: hidden;
+  border-radius: var(--radius-circle);
+  background: var(--color-light-green);
+  color: var(--color-text-primary);
+  font-size: 0.85rem;
+  font-weight: var(--font-weight-bold);
+}
+
+.profile-link-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-link-avatar svg {
+  width: 18px;
+  height: 18px;
+}
+
+.profile-link-name {
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (min-width: 768px) {
+  .profile-link {
+    order: 0;
+  }
+}
+
+@media (max-width: 1100px) {
+  .profile-link {
+    padding: 4px;
+  }
+
+  .profile-link-name {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profile-button,
+  .profile-link,
+  .route-remove-button {
+    transition: none;
+  }
+}
