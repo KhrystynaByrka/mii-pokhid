@@ -7,10 +7,10 @@
   <title>Мій похід — маршрути Українських Карпат</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <link rel="icon" type="image/png" href="assets/icons/favicon.png">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/dark-theme.css">
   <link rel="stylesheet" href="css/tailwind.css">
@@ -189,7 +189,7 @@
                     <div><dt>Набір висоти</dt><dd>850 м</dd></div>
                     <div><dt>Час</dt><dd>6–7 год</dd></div>
                   </dl>
-                  <a class="route-button !transition-all duration-200 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2" href="route.html?id=shpytsi">Переглянути маршрут</a>
+                  <a class="route-button ..." href="route.html?id=shpytsi" aria-label="Переглянути маршрут Шпиці">Переглянути маршрут</a>
                 </div>
               </article>
             </li>
@@ -211,7 +211,7 @@
                     <div><dt>Набір висоти</dt><dd>700 м</dd></div>
                     <div><dt>Час</dt><dd>7–8 год</dd></div>
                   </dl>
-                  <a class="route-button !transition-all duration-200 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2" href="route.html?id=nesamovyte">Переглянути маршрут</a>
+                  <a class="route-button !transition-all duration-200 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2" href="route.html?id=nesamovyte" aria-label="Переглянути маршрут Озеро Несамовите">Переглянути маршрут</a>
                 </div>
               </article>
             </li>
@@ -233,7 +233,7 @@
                     <div><dt>Набір висоти</dt><dd>200 м</dd></div>
                     <div><dt>Час</dt><dd>2–3 год</dd></div>
                   </dl>
-                  <a class="route-button !transition-all duration-200 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2" href="route.html?id=polonyna">Переглянути маршрут</a>
+                  <a class="route-button !transition-all duration-200 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2" href="route.html?id=polonyna" aria-label="Переглянути маршрут Прогулянка полониною">Переглянути маршрут</a>
                 </div>
               </article>
             </li>
@@ -681,9 +681,9 @@
     motionPreference.addEventListener("change", syncVideoMotion);
 
   </script>
-  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.1.0/dist/typed.umd.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.1.0/dist/typed.umd.js" defer></script>
   <script>
     console.log('plugins inline loaded');
 
