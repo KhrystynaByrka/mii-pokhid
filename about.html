@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   
   <link rel="icon" type="image/png" href="assets/icons/favicon.png">
+  <link rel="preload" as="image" href="assets/about-project/about-poster.webp" type="image/webp" fetchpriority="high">
   <link rel="stylesheet" href="css/styles.min.css">
 
   <link rel="stylesheet" href="css/tailwind.css">
@@ -105,8 +106,8 @@
 
     <main id="main" class="about-page">
       <section class="about-hero" aria-labelledby="about-title">
-        <video class="about-hero-video" data-motion-video muted playsinline aria-hidden="true">
-          <source src="assets/about-project/відео3.mp4" type="video/mp4">
+        <video class="about-hero-video" data-motion-video muted playsinline preload="metadata" poster="assets/about-project/about-poster.webp" aria-hidden="true">
+          <source src="assets/about-project/about-video.mp4" type="video/mp4">
         </video>
         <div class="about-hero-content container">
           <div class="about-hero-copy">
@@ -219,14 +220,14 @@
             <h2 id="about-video-title">Відчуй атмосферу Карпат</h2>
             <p class="about-video-description">Надихнись гірськими краєвидами та сплануй власну мандрівку з «Мій похід»</p>
           </header>
-          <div class="about-video-frame reveal">
-            <iframe
-              src="https://www.youtube.com/embed/LcKUV0xQVBI"
-              title="Відео про атмосферу Карпат"
-              loading="lazy"
-              allowfullscreen
-            ></iframe>
-          </div>
+          <div class="yt-facade" data-yt-id="LcKUV0xQVBI" data-yt-title="Відео про атмосферу Карпат">
+            <img src="assets/about-project/video-thumb.webp" alt="" width="1280" height="720" loading="lazy" decoding="async">
+            <button type="button" class="yt-facade-button" aria-label="Відтворити відео: Відео про атмосферу Карпат">
+              <span class="yt-facade-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="32" height="32" fill="#fff"><path d="M8 5v14l11-7z"></path></svg>
+             </span>
+           </button>
+         </div>
         </div>
       </section>
 
@@ -343,5 +344,19 @@
   <script src="assets/js/theme-toggle.js"></script>
   <script src="assets/js/reveal.js" defer></script>
   <script src="assets/js/profile-store.js"></script>
+  <script>
+  document.querySelectorAll('.yt-facade').forEach(function (box) {
+    var button = box.querySelector('.yt-facade-button');
+    button.addEventListener('click', function () {
+      var frame = document.createElement('iframe');
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + box.dataset.ytId + '?autoplay=1';
+      frame.title = box.dataset.ytTitle;
+      frame.allow = 'autoplay; encrypted-media; picture-in-picture';
+      frame.allowFullscreen = true;
+      box.replaceChildren(frame);
+      frame.focus();
+    });
+  });
+</script>
 </body>
 </html>
