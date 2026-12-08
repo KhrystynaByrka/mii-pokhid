@@ -292,7 +292,7 @@
       routeInfo.label + ', ' + params.days + ' ' + dayWord + ', ' + params.people + ' ' + peopleWord,
       lodgingInfo ? 'проживання: ' + lodgingInfo.label.toLowerCase() : 'без оплати проживання'
     ];
-    ];
+  
 
     var services = [];
     if (params.guide) {
