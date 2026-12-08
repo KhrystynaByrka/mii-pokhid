@@ -316,11 +316,21 @@
       grid.appendChild(link);
     });
 
-    if (typeof Fancybox !== "undefined") {
+        const bindFancybox = () => {
+      if (typeof Fancybox === "undefined") return;
       Fancybox.bind('[data-fancybox="route-gallery"]', {
         Carousel: { transition: "fade" },
         Images: { Panzoom: { maxScale: 3 } }
       });
+    };
+
+    /* Fancybox підключено з defer, тому чекаємо, поки він завантажиться */
+    if (typeof Fancybox !== "undefined") {
+      bindFancybox();
+    } else if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", bindFancybox);
+    } else {
+      window.addEventListener("load", bindFancybox);
     }
   }
 
