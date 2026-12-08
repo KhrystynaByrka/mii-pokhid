@@ -373,16 +373,15 @@
               </div>
 
               <div>
-                <label class="mb-2 block text-sm font-medium text-text-primary" for="calc-lodging">Тип проживання</label>
+                <label class="mb-2 block text-sm font-medium text-text-primary" for="calc-lodging">Тип проживання <span class="font-normal text-text-muted">(необов’язково)</span></label>
                 <select
                   id="calc-lodging"
                   name="lodging"
                   class="block min-h-[48px] w-full rounded-[var(--radius-sm)] border border-[var(--color-secondary)] bg-cream px-3 py-3 font-body text-text-primary transition-[border-color,box-shadow] duration-200 hover:border-deep-moss focus-visible:border-deep-moss focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-moss focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
                   aria-describedby="calc-lodging-error"
                   aria-invalid="false"
-                  required
                 >
-                  <option value="" selected disabled>Оберіть тип</option>
+                  <option value="" selected>Не потрібно (власний намет чи своє житло)</option>
                   <option value="tent">Намет</option>
                   <option value="shelter">Притулок</option>
                   <option value="guesthouse">Садиба</option>

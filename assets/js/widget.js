@@ -143,6 +143,13 @@
     return { valid: true, value: value };
   }
 
+    function validateOptionalSelect(value, allowedMap) {
+    if (value === '') {
+      return { valid: true, value: '' };
+    }
+    return validateSelect(value, allowedMap);
+  }
+
   function validateNumberInput(input, limits) {
     if (input.validity && input.validity.badInput) {
       return { valid: false, reason: 'invalid' };
@@ -170,12 +177,17 @@
       route: validateSelect(routeInput.value, PRICES.routes),
       days: validateNumberInput(daysInput, LIMITS.days),
       people: validateNumberInput(peopleInput, LIMITS.people),
-      lodging: validateSelect(lodgingInput.value, PRICES.lodging)
+      lodging: validateOptionalSelect(lodgingInput.value, PRICES.lodging)
     };
   }
 
   function applyFieldUI(fieldName, field, errorElement, validation, messages) {
     if (!touched[fieldName]) {
+      clearFieldState(field, errorElement);
+      return;
+    }
+
+        if (validation.valid && validation.value === '') {
       clearFieldState(field, errorElement);
       return;
     }
@@ -220,14 +232,14 @@
       ? PRICES.lodging[params.lodging]
       : null;
 
-    if (!routeInfo || !lodgingInfo) {
+    if (!routeInfo) {
       return null;
     }
 
     var nights = params.days - 1;
 
     var routeCost = params.people * routeInfo.fee;
-    var lodgingCost = params.people * nights * lodgingInfo.perNight;
+    var lodgingCost = lodgingInfo ? params.people * nights * lodgingInfo.perNight : 0;
     var mealsCost = params.meals ? params.people * params.days * PRICES.services.mealsPerPersonPerDay : 0;
     var guideCost = params.guide ? params.days * PRICES.services.guidePerDay : 0;
     var gearCost = params.gear ? params.people * params.days * PRICES.services.gearPerPersonPerDay : 0;
@@ -236,7 +248,9 @@
 
     var items = [];
     items.push('Маршрут: ' + routeInfo.label + ' — ' + formatMoney(routeCost));
-    items.push('Проживання: ' + lodgingInfo.label + ' (' + nights + ' ноч.) — ' + formatMoney(lodgingCost));
+        if (lodgingInfo) {
+      items.push('Проживання: ' + lodgingInfo.label + ' (' + nights + ' ноч.) — ' + formatMoney(lodgingCost));
+    }
 
     if (params.guide) {
       items.push('Гід — ' + formatMoney(guideCost));
@@ -276,7 +290,8 @@
     var peopleWord = pluralize(params.people, ['людина', 'людини', 'людей']);
     var parts = [
       routeInfo.label + ', ' + params.days + ' ' + dayWord + ', ' + params.people + ' ' + peopleWord,
-      'проживання: ' + lodgingInfo.label.toLowerCase()
+      lodgingInfo ? 'проживання: ' + lodgingInfo.label.toLowerCase() : 'без оплати проживання'
+    ];
     ];
 
     var services = [];
